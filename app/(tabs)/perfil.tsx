@@ -1,14 +1,17 @@
 import React from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, SafeAreaView, StatusBar } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, SafeAreaView, StatusBar, Image } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
-export default function ProdutoDetalheScreen() {
-  const { nome, preco, descricao } = useLocalSearchParams<{
+export default function PerfilScreen() {
+  const { nome, idade, cargo } = useLocalSearchParams<{
     nome: string;
-    preco: string;
-    descricao: string;
+    idade: string;
+    cargo: string;
   }>();
+
+  // URL foto
+  const fotoUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(nome || '')}&size=150&background=008069&color=fff`;
 
   return (
     <SafeAreaView style={styles.container}>
@@ -16,22 +19,25 @@ export default function ProdutoDetalheScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
           <Ionicons name="arrow-back" size={24} color="#0f172a" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Detalhes do Produto</Text>
+        <Text style={styles.headerTitle}>Detalhes do Perfil</Text>
       </View>
 
       <View style={styles.content}>
         <View style={styles.card}>
-          <View style={styles.iconContainer}>
-            <Ionicons name="hardware-chip-outline" size={48} color="#008069" />
-          </View>
+          <Image 
+            source={{ uri: fotoUrl }} 
+            style={styles.avatar} 
+          />
           
           <Text style={styles.nome}>{nome}</Text>
-          <Text style={styles.preco}>{preco}</Text>
+          <Text style={styles.cargo}>{cargo}</Text>
           
           <View style={styles.divider} />
           
-          <Text style={styles.descricaoTitle}>Descrição:</Text>
-          <Text style={styles.descricao}>{descricao}</Text>
+          <View style={styles.infoRow}>
+            <Text style={styles.infoLabel}>Idade:</Text>
+            <Text style={styles.infoValue}>{idade} anos</Text>
+          </View>
         </View>
 
         <TouchableOpacity 
@@ -40,7 +46,7 @@ export default function ProdutoDetalheScreen() {
           activeOpacity={0.8}
         >
           <Ionicons name="arrow-back" size={18} color="#fff" style={styles.buttonIcon} />
-          <Text style={styles.buttonText}>Voltar para Lista</Text>
+          <Text style={styles.buttonText}>Voltar</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
@@ -88,26 +94,24 @@ const styles = StyleSheet.create({
     borderColor: '#e2e8f0',
     elevation: 2,
   },
-  iconContainer: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: '#e6f4f1',
-    justifyContent: 'center',
-    alignItems: 'center',
+  avatar: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
     marginBottom: 16,
+    borderWidth: 3,
+    borderColor: '#e2e8f0',
   },
   nome: {
     fontSize: 22,
     fontWeight: 'bold',
     color: '#0f172a',
-    marginBottom: 6,
+    marginBottom: 4,
   },
-  preco: {
-    fontSize: 20,
-    fontWeight: '700',
+  cargo: {
+    fontSize: 16,
+    fontWeight: '600',
     color: '#008069',
-    marginBottom: 16,
   },
   divider: {
     height: 1,
@@ -115,18 +119,21 @@ const styles = StyleSheet.create({
     backgroundColor: '#e2e8f0',
     marginVertical: 16,
   },
-  descricaoTitle: {
-    fontSize: 14,
+  infoRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    paddingHorizontal: 8,
+  },
+  infoLabel: {
+    fontSize: 15,
     fontWeight: 'bold',
     color: '#64748b',
-    alignSelf: 'flex-start',
-    marginBottom: 6,
   },
-  descricao: {
-    fontSize: 16,
+  infoValue: {
+    fontSize: 15,
     color: '#334155',
-    alignSelf: 'flex-start',
-    lineHeight: 22,
+    fontWeight: '600',
   },
   button: {
     backgroundColor: '#008069',

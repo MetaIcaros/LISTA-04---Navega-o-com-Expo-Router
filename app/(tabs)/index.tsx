@@ -3,44 +3,53 @@ import { StyleSheet, Text, View, TouchableOpacity, SafeAreaView, StatusBar, Scro
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
-const produtos = [
-  { id: 1, nome: 'Notebook', preco: 'R$ 3.500', descricao: 'Intel i5, 8GB RAM, SSD 256GB' },
-  { id: 2, nome: 'Mouse', preco: 'R$ 150', descricao: 'Sem fio, ergonômico, bateria de longa duração' },
-  { id: 3, nome: 'Teclado', preco: 'R$ 200', descricao: 'Mecânico, RGB, switches azuis' },
+interface Pessoa {
+  id: number;
+  nome: string;
+  idade: string;
+  cargo: string;
+}
+
+const pessoas: Pessoa[] = [
+  { id: 1, nome: 'Ícaro Araújo', idade: '35', cargo: 'CEO' },
+  { id: 2, nome: 'Eraldo Ribeiro', idade: '21', cargo: 'Desenvolvedor Junior' },
+  { id: 3, nome: 'Wagner', idade: '23', cargo: 'Ser chatão e falar água' },
 ];
 
-export default function ListaProdutosScreen() {
+export default function ListaPerfisScreen() {
+  const verPerfil = (pessoa: Pessoa) => {
+    router.push({
+      pathname: '/perfil',
+      params: {
+        nome: pessoa.nome,
+        idade: pessoa.idade,
+        cargo: pessoa.cargo,
+      },
+    });
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <Ionicons name="storefront-outline" size={24} color="#008069" style={styles.headerIcon} />
-        <Text style={styles.headerTitle}>Catálogo de Produtos</Text>
+        <Ionicons name="people-outline" size={24} color="#008069" style={styles.headerIcon} />
+        <Text style={styles.headerTitle}>Perfis de Usuários</Text>
       </View>
 
       <ScrollView contentContainerStyle={styles.listContainer}>
-        {produtos.map((produto) => (
-          <View key={produto.id} style={styles.card}>
-            <View style={styles.cardHeader}>
-              <Text style={styles.produtoNome}>{produto.nome}</Text>
-              <Text style={styles.produtoPreco}>{produto.preco}</Text>
+        {pessoas.map((pessoa) => (
+          <View key={pessoa.id} style={styles.card}>
+            <View style={styles.infoContainer}>
+              <Text style={styles.nomeText}>{pessoa.nome}</Text>
+              <Text style={styles.cargoText}>{pessoa.cargo}</Text>
             </View>
 
             <TouchableOpacity
               style={styles.button}
               activeOpacity={0.8}
-              onPress={() =>
-                router.push({
-                  pathname: '/(tabs)/produto-detalhe',
-                  params: {
-                    nome: produto.nome,
-                    preco: produto.preco,
-                    descricao: produto.descricao,
-                  },
-                } as any)
-              }
+              onPress={() => verPerfil(pessoa)}
             >
-              <Text style={styles.buttonText}>Ver Detalhes</Text>
-              <Ionicons name="chevron-forward" size={16} color="#fff" style={styles.buttonIcon} />
+              <Text style={styles.buttonText}>Ver Perfil</Text>
+              <Ionicons name="person-outline" size={16} color="#fff" style={styles.buttonIcon} />
             </TouchableOpacity>
           </View>
         ))}
@@ -83,29 +92,30 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#e2e8f0',
     elevation: 2,
-  },
-  cardHeader: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16,
+    justifyContent: 'space-between',
   },
-  produtoNome: {
-    fontSize: 18,
+  infoContainer: {
+    flex: 1,
+    paddingRight: 8,
+  },
+  nomeText: {
+    fontSize: 17,
     fontWeight: 'bold',
     color: '#1e293b',
   },
-  produtoPreco: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#008069',
+  cargoText: {
+    fontSize: 14,
+    color: '#64748b',
+    marginTop: 2,
   },
   button: {
     backgroundColor: '#008069',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
     paddingVertical: 10,
+    paddingHorizontal: 16,
     borderRadius: 8,
   },
   buttonText: {
@@ -114,6 +124,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   buttonIcon: {
-    marginLeft: 4,
+    marginLeft: 6,
   },
 });
