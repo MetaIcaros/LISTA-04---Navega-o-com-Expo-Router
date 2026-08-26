@@ -1,37 +1,50 @@
 import React from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, SafeAreaView, StatusBar } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, SafeAreaView, StatusBar, ScrollView } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
-export default function HomeScreen() {
+const produtos = [
+  { id: 1, nome: 'Notebook', preco: 'R$ 3.500', descricao: 'Intel i5, 8GB RAM, SSD 256GB' },
+  { id: 2, nome: 'Mouse', preco: 'R$ 150', descricao: 'Sem fio, ergonômico, bateria de longa duração' },
+  { id: 3, nome: 'Teclado', preco: 'R$ 200', descricao: 'Mecânico, RGB, switches azuis' },
+];
+
+export default function ListaProdutosScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <View style={styles.headerTitleContainer}>
-          <Ionicons name="sparkles" size={20} color="#f59e0b" style={styles.headerIcon} />
-          <Text style={styles.headerTitle}>Palavras de Ícaro</Text>
-        </View>
-        <Ionicons name="person-circle-outline" size={28} color="#333" />
+        <Ionicons name="storefront-outline" size={24} color="#008069" style={styles.headerIcon} />
+        <Text style={styles.headerTitle}>Catálogo de Produtos</Text>
       </View>
 
-      <View style={styles.content}>
-        <View style={styles.card}>
-          <Text style={styles.emoji}>😴 ☕</Text>
-          <Text style={styles.cardTitle}>Pensamento do Dia</Text>
-          <Text style={styles.quoteText}>
-            {"\"Eu só acordo mais cedo para poder me atrasar com calma.\""}
-          </Text>
-        </View>
+      <ScrollView contentContainerStyle={styles.listContainer}>
+        {produtos.map((produto) => (
+          <View key={produto.id} style={styles.card}>
+            <View style={styles.cardHeader}>
+              <Text style={styles.produtoNome}>{produto.nome}</Text>
+              <Text style={styles.produtoPreco}>{produto.preco}</Text>
+            </View>
 
-        <TouchableOpacity 
-          style={styles.button} 
-          onPress={() => router.push('/(tabs)/tela2')}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.buttonText}>Ir para Tela 2</Text>
-          <Ionicons name="arrow-forward" size={18} color="#fff" style={styles.buttonIcon} />
-        </TouchableOpacity>
-      </View>
+            <TouchableOpacity
+              style={styles.button}
+              activeOpacity={0.8}
+              onPress={() =>
+                router.push({
+                  pathname: '/(tabs)/produto-detalhe',
+                  params: {
+                    nome: produto.nome,
+                    preco: produto.preco,
+                    descricao: produto.descricao,
+                  },
+                } as any)
+              }
+            >
+              <Text style={styles.buttonText}>Ver Detalhes</Text>
+              <Ionicons name="chevron-forward" size={16} color="#fff" style={styles.buttonIcon} />
+            </TouchableOpacity>
+          </View>
+        ))}
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -47,74 +60,60 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     paddingHorizontal: 20,
     borderBottomWidth: 1,
     borderBottomColor: '#e2e8f0',
   },
-  headerTitleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
   headerIcon: {
-    marginRight: 8,
+    marginRight: 10,
   },
   headerTitle: {
     fontSize: 18,
     fontWeight: 'bold',
     color: '#0f172a',
   },
-  content: {
-    flex: 1,
-    padding: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
+  listContainer: {
+    padding: 20,
   },
   card: {
     backgroundColor: '#fff',
-    width: '100%',
-    padding: 24,
-    borderRadius: 16,
-    alignItems: 'center',
-    marginBottom: 32,
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 16,
     borderWidth: 1,
     borderColor: '#e2e8f0',
     elevation: 2,
   },
-  emoji: {
-    fontSize: 36,
-    marginBottom: 12,
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
   },
-  cardTitle: {
-    fontSize: 12,
+  produtoNome: {
+    fontSize: 18,
     fontWeight: 'bold',
-    color: '#64748b',
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-    marginBottom: 8,
+    color: '#1e293b',
   },
-  quoteText: {
+  produtoPreco: {
     fontSize: 16,
-    fontStyle: 'italic',
-    color: '#334155',
-    textAlign: 'center',
-    lineHeight: 24,
+    fontWeight: '700',
+    color: '#008069',
   },
   button: {
     backgroundColor: '#008069',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 12,
-    paddingHorizontal: 28,
+    paddingVertical: 10,
     borderRadius: 8,
   },
   buttonText: {
     color: '#fff',
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: 'bold',
   },
   buttonIcon: {
-    marginLeft: 8,
+    marginLeft: 4,
   },
 });
